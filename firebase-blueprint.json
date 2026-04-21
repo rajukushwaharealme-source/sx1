@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Personal and professional information for all platform users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["creator", "developer", "freelancer", "brand", "admin"] },
+        "onboarded": { "type": "boolean" },
+        "profilePhoto": { "type": "string", "format": "uri" },
+        "bio": { "type": "string" },
+        "category": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "portfolioLinks": { "type": "array", "items": { "type": "string" } },
+        "socialLinks": { "type": "object" },
+        "stats": { "type": "object", "description": "Followers, projects completed, etc." },
+        "pricing": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["not_requested", "pending", "approved", "rejected"] },
+        "trustScore": { "type": "number", "minimum": 0, "maximum": 100 },
+          "idVerified": { "type": "boolean" },
+        "portfolioVerified": { "type": "boolean" },
+        "suspiciousFlags": { "type": "array", "items": { "type": "string" } },
+        "isFeatured": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "email"]
+    },
+    "Requirement": {
+      "title": "Project Requirement",
+      "description": "A hiring request posted by a brand/client.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["promotion", "reel", "app", "website", "design", "editing", "ugc", "marketing", "other"] },
+        "budgetRange": { "type": "string" },
+        "timeline": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "under_review", "awaiting_approval", "matched", "active", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "title", "type", "status"]
+    },
+    "Deals": {
+      "title": "Deal Record",
+      "description": "A successful match between talent and client managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requirementId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "talentId": { "type": "string" },
+        "budget": { "type": "number" },
+        "commission": { "type": "number" },
+        "status": { "type": "string" },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Message": {
+      "title": "Inquiry Message",
+      "description": "A message sent between users or involving admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "description": "A conversation between two or more participants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "An individual message within a ChatThread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "threadId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "offer", "system", "file"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Lead": {
+      "title": "Conversion Lead",
+      "description": "Lead captured via homepage form or exit intent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "interest": { "type": "string", "enum": ["hiring", "joining", "other"] },
+        "source": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "interest", "source"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A real-time notification for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string", "description": "Recipient UID" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["new_request", "message", "approval", "project_update", "payment_update", "broadcast", "proposal_received", "proposal_accepted", "proposal_approved", "verification_update"] },
+        "read": { "type": "boolean" },
+        "link": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read"]
+    },
+    "Proposal": {
+      "title": "Project Proposal",
+      "description": "A talent proposal sent for a specific project requirement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requirementId": { "type": "string" },
+        "talentId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "price": { "type": "number" },
+        "timeline": { "type": "string" },
+        "message": { "type": "string" },
+        "portfolioLinks": { "type": "array", "items": { "type": "string" } },
+        "deliverables": { "type": "array", "items": { "type": "string" } },
+        "termsAgreed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending_admin", "pending_client", "accepted", "rejected", "withdrawn"] },
+        "adminFeedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requirementId", "talentId", "clientId", "price", "timeline", "status", "termsAgreed"]
+    },
+    "HiringInquiry": {
+      "title": "Hiring Inquiry",
+      "description": "A detailed project request for hiring talent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "projectDescription": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "under_review", "replied", "matched", "in_discussion", "active", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "talentType", "status", "projectTitle", "projectDescription"]
+    },
+    "Settings": {
+      "title": "Application Settings",
+      "description": "Global configuration for the platform.",
+      "type": "object",
+      "properties": {
+        "curatedTalentLimit": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/hiringInquiries/{id}": {
+      "schema": "HiringInquiry",
+      "description": "Premium project inquiries from clients."
+    },
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/requirements/{id}": {
+      "schema": "Requirement",
+      "description": "Project requirements posted by clients."
+    },
+    "/deals/{id}": {
+      "schema": "Deals",
+      "description": "Active and past deals."
+    },
+    "/messages/{id}": {
+      "schema": "Message",
+      "description": "Individual messages for inquiries."
+    },
+    "/chatThreads/{id}": {
+      "schema": "ChatThread",
+      "description": "Modern chat threads. Requires index: participants (Array), updatedAt (Desc)."
+    },
+    "/chatMessages/{id}": {
+      "schema": "ChatMessage",
+      "description": "Individual chat messages. Requires index: threadId (Asc), createdAt (Asc)."
+    },
+    "/leads/{id}": {
+      "schema": "Lead",
+      "description": "Leads captured via conversion forms."
+    },
+    "/settings/{id}": {
+      "schema": "Settings",
+      "description": "Global application settings."
+    },
+    "/notifications/{id}": {
+      "schema": "Notification",
+      "description": "Real-time user notifications. Requires index: userId (Asc), createdAt (Desc)."
+    },
+    "/proposals/{id}": {
+      "schema": "Proposal",
+      "description": "Talent proposals for projects. Requires index: requirementId (Asc), status (Asc)."
+    }
+  }
+}
